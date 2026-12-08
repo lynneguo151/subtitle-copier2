@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "字幕复制 Subtitle Copier",
+  "version": "0.1.1",
+  "description": "看视频时框选画面里的字幕，本地识别文字并一键复制（支持烧在画面里的硬字幕）。",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "offscreen", "clipboardWrite", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "框选字幕并复制（Alt+Shift+S）",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "select-region": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "框选字幕区域，识别并复制"
+    },
+    "recapture": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "对上次框选的区域再识别一次（下一句字幕）"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
